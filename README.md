@@ -1,6 +1,6 @@
-# MATLAB Optical Simulation Tutorials
+# Optical and Medical Imaging Simulation Tutorials
 
-MATLAB examples for Fourier optics, microscopy, and computed tomography. Follow the numbered tutorials to go from a pupil function to simulated microscope images, or use the index to find a specific technique.
+MATLAB and Python examples for Fourier optics, microscopy, and X-ray imaging. Follow the numbered tutorials to go from a pupil function to simulated microscope images, or use the index to find a specific technique.
 
 ## Quick start
 
@@ -8,7 +8,9 @@ MATLAB examples for Fourier optics, microscopy, and computed tomography. Follow 
 2. Open the repository folder in MATLAB. Start with [Tutorial 1](Tutorial_1_Simulate_2D_PSF.m) and click **Run** to calculate a focal-plane point spread function (PSF) from a circular pupil.
 3. Change the parameters near the top of the script and rerun it. Tutorials 2–4 extend the PSF model to axial propagation, confocal detection, and image formation.
 
-Use MATLAB R2021b or later as a starting point. Extra toolbox, data, and hardware requirements are listed below.
+Use MATLAB R2021b or later as a starting point for the MATLAB examples.
+
+To simulate X-ray views from a 3D CT or angiogram in Python, see the [DRR quick start](DRR_projection/README.md).
 
 ## Tutorial index
 
@@ -32,20 +34,27 @@ Use MATLAB R2021b or later as a starting point. Extra toolbox, data, and hardwar
 | 11a | [3D Bessel beam](Tutorial_11_Bessel_beam_3D.m) | Propagate a hard annular pupil at 920 nm and compare ring radius and width in XY and XZ. | [贝塞尔光模拟](https://zhuanlan.zhihu.com/p/2104829994572816626) |
 | 11b | [Bessel two-photon scan](Tutorial_11_Bessel_two_photon_scan.m) | Scan the same 3D bead sample once in XY with a conventional focus and once with a Bessel focus. | [贝塞尔光模拟（双光子扫描）](https://zhuanlan.zhihu.com/p/2104829994572816626) |
 
+## Medical imaging (CT, CBCT, and DRR)
+
+| Demo | Language | What it shows |
+| --- | --- | --- |
+| [Unfiltered backprojection](CT_Unfiltered_Backprojection.m) | MATLAB | Reconstructs a 2D phantom from a sinogram and compares the manual implementation with MATLAB's built-in result. |
+| [Filtered backprojection](CT_Filtered_Backprojection.m) | MATLAB | Compares unfiltered backprojection with Ram–Lak and Shepp–Logan filtering. |
+| [Cone-beam CT forward projection](CBCT_forward_projection.m) | MATLAB | Simulates cone-beam projections of a 3D TIFF phantom on a GPU. See the requirements below before running. |
+| [CT and DSA forward projection (DRR)](DRR_projection/README.md) | Python | Simulates 2D X-ray views from 3D head CT and compares simulated DSA with measured frontal and lateral images. |
+
 ## Additional demos
 
 | MATLAB script | What it shows |
 | --- | --- |
 | [2D FFT animation](FFT_2D_demo_video.m) | Builds a 2D Fourier transform from 1D row and column transforms and exports an MP4. |
-| [Unfiltered backprojection](CT_Unfiltered_Backprojection.m) | Reconstructs a 2D phantom from a sinogram and compares the manual implementation with MATLAB's built-in result. |
-| [Filtered backprojection](CT_Filtered_Backprojection.m) | Compares unfiltered backprojection with Ram–Lak and Shepp–Logan filtering. |
-| [Cone-beam CT forward projection](CBCT_forward_projection.m) | Simulates cone-beam projections of a 3D TIFF phantom on a GPU. See the requirements below before running. |
 
 ## Requirements
 
 - **Tutorial 4** uses Statistics and Machine Learning Toolbox for Poisson noise.
 - **Tutorial 6 and the 2D CT demos** use Image Processing Toolbox.
 - **Cone-beam CT** requires Parallel Computing Toolbox, a supported GPU, a multipage TIFF named `3D_phantom.tif`, and `imstackread` and `imstackwrite` on the MATLAB path. The phantom and those helper functions need to be supplied separately.
+- **Python DRR** runs on CPU. The [tutorial README](DRR_projection/README.md) lists the dependencies and links to the public example data.
 
 ## Contact
 
